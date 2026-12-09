@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="382df98a556c40e3a856b0fe8cc5c837" Name="Diagram1">
+        <EntityTypeShape EntityType="leasing_companyModel.AuditLog" Width="1.5" PointX="5.25" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.Branch" Width="1.5" PointX="0.75" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.Client" Width="1.5" PointX="3" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.ClientType" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.ContractType" Width="1.5" PointX="3" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.Document" Width="1.5" PointX="7.5" PointY="4" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.Employee" Width="1.5" PointX="3" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.Insurance" Width="1.5" PointX="7.5" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.LeasingContract" Width="1.5" PointX="5.25" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.LeasingObject" Width="1.5" PointX="3" PointY="18.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.Maintenance" Width="1.5" PointX="5.25" PointY="19.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.PaymentMethod" Width="1.5" PointX="8.25" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.PaymentSchedule" Width="1.5" PointX="10.5" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.Role" Width="1.5" PointX="0.75" PointY="15.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.Supplier" Width="1.5" PointX="0.75" PointY="18" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.sysdiagrams" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.User" Width="1.5" PointX="5.25" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="leasing_companyModel.VehicleCategory" Width="1.5" PointX="0.75" PointY="21.5" IsExpanded="true" />
+        <AssociationConnector Association="leasing_companyModel.FK__AuditLog__id_emp__778AC167" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__Employee__id_bra__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__Client__id_clien__5441852A" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__LeasingCo__id_cl__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__LeasingCo__id_co__6477ECF3" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__Document__id_con__72C60C4A" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__Document__upload__73BA3083" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__Employee__id_rol__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__LeasingCo__id_em__6383C8BA" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__User__id_employe__17F790F9" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__Insurance__id_co__6D0D32F4" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__LeasingCo__id_ob__628FA481" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__PaymentSc__id_co__693CA210" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__LeasingOb__id_ca__5BE2A6F2" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__LeasingOb__id_su__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__Maintenan__id_ob__6FE99F9F" ManuallyRouted="false" />
+        <AssociationConnector Association="leasing_companyModel.FK__PaymentSc__id_pa__6A30C649" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

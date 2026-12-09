@@ -1,0 +1,1317 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище leasing_companyModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AuditLog">
+          <Key>
+            <PropertyRef Name="id_log" />
+          </Key>
+          <Property Name="id_log" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_employee" Type="int" />
+          <Property Name="action" Type="varchar" MaxLength="50" />
+          <Property Name="table_name" Type="varchar" MaxLength="50" />
+          <Property Name="record_id" Type="int" />
+          <Property Name="action_date" Type="datetime" />
+          <Property Name="details" Type="varchar(max)" />
+        </EntityType>
+        <EntityType Name="Branch">
+          <Key>
+            <PropertyRef Name="id_branch" />
+          </Key>
+          <Property Name="id_branch" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="branch_name" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="address" Type="varchar" MaxLength="255" />
+          <Property Name="phone" Type="varchar" MaxLength="20" />
+          <Property Name="email" Type="varchar" MaxLength="100" />
+          <Property Name="city" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Client">
+          <Key>
+            <PropertyRef Name="id_client" />
+          </Key>
+          <Property Name="id_client" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_client_type" Type="int" />
+          <Property Name="first_name" Type="varchar" MaxLength="50" />
+          <Property Name="last_name" Type="varchar" MaxLength="50" />
+          <Property Name="middle_name" Type="varchar" MaxLength="50" />
+          <Property Name="company_name" Type="varchar" MaxLength="150" />
+          <Property Name="inn" Type="varchar" MaxLength="12" />
+          <Property Name="kpp" Type="varchar" MaxLength="9" />
+          <Property Name="phone" Type="varchar" MaxLength="20" />
+          <Property Name="email" Type="varchar" MaxLength="100" />
+          <Property Name="address" Type="varchar" MaxLength="255" />
+          <Property Name="registration_date" Type="date" />
+          <Property Name="credit_rating" Type="int" />
+        </EntityType>
+        <EntityType Name="ClientType">
+          <Key>
+            <PropertyRef Name="id_client_type" />
+          </Key>
+          <Property Name="id_client_type" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="type_name" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ContractType">
+          <Key>
+            <PropertyRef Name="id_contract_type" />
+          </Key>
+          <Property Name="id_contract_type" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="type_name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="description" Type="varchar(max)" />
+        </EntityType>
+        <EntityType Name="Document">
+          <Key>
+            <PropertyRef Name="id_document" />
+          </Key>
+          <Property Name="id_document" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_contract" Type="int" />
+          <Property Name="document_type" Type="varchar" MaxLength="50" />
+          <Property Name="file_path" Type="varchar" MaxLength="255" />
+          <Property Name="upload_date" Type="date" />
+          <Property Name="uploaded_by" Type="int" />
+        </EntityType>
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="id_employee" />
+          </Key>
+          <Property Name="id_employee" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="first_name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="last_name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="middle_name" Type="varchar" MaxLength="50" />
+          <Property Name="id_role" Type="int" />
+          <Property Name="id_branch" Type="int" />
+          <Property Name="phone" Type="varchar" MaxLength="20" />
+          <Property Name="email" Type="varchar" MaxLength="100" />
+          <Property Name="hire_date" Type="date" />
+          <Property Name="salary" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <EntityType Name="Insurance">
+          <Key>
+            <PropertyRef Name="id_insurance" />
+          </Key>
+          <Property Name="id_insurance" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_contract" Type="int" />
+          <Property Name="insurance_company" Type="varchar" MaxLength="100" />
+          <Property Name="policy_number" Type="varchar" MaxLength="50" />
+          <Property Name="start_date" Type="date" />
+          <Property Name="end_date" Type="date" />
+          <Property Name="premium_amount" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="coverage_type" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="LeasingContract">
+          <Key>
+            <PropertyRef Name="id_contract" />
+          </Key>
+          <Property Name="id_contract" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_client" Type="int" />
+          <Property Name="id_object" Type="int" />
+          <Property Name="id_employee" Type="int" />
+          <Property Name="id_contract_type" Type="int" />
+          <Property Name="contract_number" Type="varchar" MaxLength="30" />
+          <Property Name="start_date" Type="date" />
+          <Property Name="end_date" Type="date" />
+          <Property Name="advance_amount" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="total_amount" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="interest_rate" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="status" Type="varchar" MaxLength="20" />
+          <Property Name="created_at" Type="datetime" />
+        </EntityType>
+        <EntityType Name="LeasingObject">
+          <Key>
+            <PropertyRef Name="id_object" />
+          </Key>
+          <Property Name="id_object" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_supplier" Type="int" />
+          <Property Name="id_category" Type="int" />
+          <Property Name="object_name" Type="varchar" MaxLength="150" />
+          <Property Name="brand" Type="varchar" MaxLength="50" />
+          <Property Name="model" Type="varchar" MaxLength="50" />
+          <Property Name="year" Type="int" />
+          <Property Name="vin" Type="varchar" MaxLength="17" />
+          <Property Name="license_plate" Type="varchar" MaxLength="20" />
+          <Property Name="cost" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="purchase_date" Type="date" />
+          <Property Name="status" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Maintenance">
+          <Key>
+            <PropertyRef Name="id_maintenance" />
+          </Key>
+          <Property Name="id_maintenance" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_object" Type="int" />
+          <Property Name="maintenance_date" Type="date" />
+          <Property Name="description" Type="varchar(max)" />
+          <Property Name="cost" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="service_center" Type="varchar" MaxLength="100" />
+          <Property Name="mileage" Type="int" />
+        </EntityType>
+        <EntityType Name="PaymentMethod">
+          <Key>
+            <PropertyRef Name="id_payment_method" />
+          </Key>
+          <Property Name="id_payment_method" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="method_name" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="PaymentSchedule">
+          <Key>
+            <PropertyRef Name="id_payment" />
+          </Key>
+          <Property Name="id_payment" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_contract" Type="int" />
+          <Property Name="id_payment_method" Type="int" />
+          <Property Name="payment_number" Type="int" />
+          <Property Name="due_date" Type="date" />
+          <Property Name="paid_date" Type="date" />
+          <Property Name="amount" Type="decimal" Precision="12" Scale="2" />
+          <Property Name="penalty" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="status" Type="varchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="id_role" />
+          </Key>
+          <Property Name="id_role" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="role_name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="description" Type="varchar(max)" />
+        </EntityType>
+        <EntityType Name="Supplier">
+          <Key>
+            <PropertyRef Name="id_supplier" />
+          </Key>
+          <Property Name="id_supplier" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="supplier_name" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="contact_person" Type="varchar" MaxLength="100" />
+          <Property Name="phone" Type="varchar" MaxLength="20" />
+          <Property Name="email" Type="varchar" MaxLength="100" />
+          <Property Name="address" Type="varchar" MaxLength="255" />
+          <Property Name="inn" Type="varchar" MaxLength="12" />
+          <Property Name="rating" Type="int" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="id_user" />
+          </Key>
+          <Property Name="id_user" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="id_employee" Type="int" Nullable="false" />
+          <Property Name="login" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="password_hash" Type="varchar" MaxLength="128" Nullable="false" />
+          <Property Name="role" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="created_at" Type="datetime" />
+        </EntityType>
+        <EntityType Name="VehicleCategory">
+          <Key>
+            <PropertyRef Name="id_category" />
+          </Key>
+          <Property Name="id_category" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="category_name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="description" Type="varchar(max)" />
+        </EntityType>
+        <Association Name="FK__AuditLog__id_emp__778AC167">
+          <End Role="Employee" Type="Self.Employee" Multiplicity="0..1" />
+          <End Role="AuditLog" Type="Self.AuditLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="id_employee" />
+            </Principal>
+            <Dependent Role="AuditLog">
+              <PropertyRef Name="id_employee" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Client__id_clien__5441852A">
+          <End Role="ClientType" Type="Self.ClientType" Multiplicity="0..1" />
+          <End Role="Client" Type="Self.Client" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClientType">
+              <PropertyRef Name="id_client_type" />
+            </Principal>
+            <Dependent Role="Client">
+              <PropertyRef Name="id_client_type" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Document__id_con__72C60C4A">
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="0..1" />
+          <End Role="Document" Type="Self.Document" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LeasingContract">
+              <PropertyRef Name="id_contract" />
+            </Principal>
+            <Dependent Role="Document">
+              <PropertyRef Name="id_contract" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Document__upload__73BA3083">
+          <End Role="Employee" Type="Self.Employee" Multiplicity="0..1" />
+          <End Role="Document" Type="Self.Document" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="id_employee" />
+            </Principal>
+            <Dependent Role="Document">
+              <PropertyRef Name="uploaded_by" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Employee__id_bra__4F7CD00D">
+          <End Role="Branch" Type="Self.Branch" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Branch">
+              <PropertyRef Name="id_branch" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="id_branch" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Employee__id_rol__4E88ABD4">
+          <End Role="Role" Type="Self.Role" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role">
+              <PropertyRef Name="id_role" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="id_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Insurance__id_co__6D0D32F4">
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="0..1" />
+          <End Role="Insurance" Type="Self.Insurance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LeasingContract">
+              <PropertyRef Name="id_contract" />
+            </Principal>
+            <Dependent Role="Insurance">
+              <PropertyRef Name="id_contract" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeasingCo__id_cl__619B8048">
+          <End Role="Client" Type="Self.Client" Multiplicity="0..1" />
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Client">
+              <PropertyRef Name="id_client" />
+            </Principal>
+            <Dependent Role="LeasingContract">
+              <PropertyRef Name="id_client" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeasingCo__id_co__6477ECF3">
+          <End Role="ContractType" Type="Self.ContractType" Multiplicity="0..1" />
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ContractType">
+              <PropertyRef Name="id_contract_type" />
+            </Principal>
+            <Dependent Role="LeasingContract">
+              <PropertyRef Name="id_contract_type" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeasingCo__id_em__6383C8BA">
+          <End Role="Employee" Type="Self.Employee" Multiplicity="0..1" />
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="id_employee" />
+            </Principal>
+            <Dependent Role="LeasingContract">
+              <PropertyRef Name="id_employee" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeasingCo__id_ob__628FA481">
+          <End Role="LeasingObject" Type="Self.LeasingObject" Multiplicity="0..1" />
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LeasingObject">
+              <PropertyRef Name="id_object" />
+            </Principal>
+            <Dependent Role="LeasingContract">
+              <PropertyRef Name="id_object" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeasingOb__id_ca__5BE2A6F2">
+          <End Role="VehicleCategory" Type="Self.VehicleCategory" Multiplicity="0..1" />
+          <End Role="LeasingObject" Type="Self.LeasingObject" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VehicleCategory">
+              <PropertyRef Name="id_category" />
+            </Principal>
+            <Dependent Role="LeasingObject">
+              <PropertyRef Name="id_category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeasingOb__id_su__5AEE82B9">
+          <End Role="Supplier" Type="Self.Supplier" Multiplicity="0..1" />
+          <End Role="LeasingObject" Type="Self.LeasingObject" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Supplier">
+              <PropertyRef Name="id_supplier" />
+            </Principal>
+            <Dependent Role="LeasingObject">
+              <PropertyRef Name="id_supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Maintenan__id_ob__6FE99F9F">
+          <End Role="LeasingObject" Type="Self.LeasingObject" Multiplicity="0..1" />
+          <End Role="Maintenance" Type="Self.Maintenance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LeasingObject">
+              <PropertyRef Name="id_object" />
+            </Principal>
+            <Dependent Role="Maintenance">
+              <PropertyRef Name="id_object" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PaymentSc__id_co__693CA210">
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="0..1" />
+          <End Role="PaymentSchedule" Type="Self.PaymentSchedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LeasingContract">
+              <PropertyRef Name="id_contract" />
+            </Principal>
+            <Dependent Role="PaymentSchedule">
+              <PropertyRef Name="id_contract" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PaymentSc__id_pa__6A30C649">
+          <End Role="PaymentMethod" Type="Self.PaymentMethod" Multiplicity="0..1" />
+          <End Role="PaymentSchedule" Type="Self.PaymentSchedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PaymentMethod">
+              <PropertyRef Name="id_payment_method" />
+            </Principal>
+            <Dependent Role="PaymentSchedule">
+              <PropertyRef Name="id_payment_method" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__User__id_employe__17F790F9">
+          <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
+          <End Role="User" Type="Self.User" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="id_employee" />
+            </Principal>
+            <Dependent Role="User">
+              <PropertyRef Name="id_employee" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище leasing_companyModelContainer">
+          <EntitySet Name="AuditLog" EntityType="Self.AuditLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Branch" EntityType="Self.Branch" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Client" EntityType="Self.Client" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ClientType" EntityType="Self.ClientType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ContractType" EntityType="Self.ContractType" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Document" EntityType="Self.Document" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Employee" EntityType="Self.Employee" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Insurance" EntityType="Self.Insurance" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LeasingContract" EntityType="Self.LeasingContract" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LeasingObject" EntityType="Self.LeasingObject" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Maintenance" EntityType="Self.Maintenance" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PaymentMethod" EntityType="Self.PaymentMethod" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="PaymentSchedule" EntityType="Self.PaymentSchedule" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Role" EntityType="Self.Role" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Supplier" EntityType="Self.Supplier" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="User" EntityType="Self.User" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VehicleCategory" EntityType="Self.VehicleCategory" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__AuditLog__id_emp__778AC167" Association="Self.FK__AuditLog__id_emp__778AC167">
+            <End Role="Employee" EntitySet="Employee" />
+            <End Role="AuditLog" EntitySet="AuditLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Client__id_clien__5441852A" Association="Self.FK__Client__id_clien__5441852A">
+            <End Role="ClientType" EntitySet="ClientType" />
+            <End Role="Client" EntitySet="Client" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Document__id_con__72C60C4A" Association="Self.FK__Document__id_con__72C60C4A">
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+            <End Role="Document" EntitySet="Document" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Document__upload__73BA3083" Association="Self.FK__Document__upload__73BA3083">
+            <End Role="Employee" EntitySet="Employee" />
+            <End Role="Document" EntitySet="Document" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Employee__id_bra__4F7CD00D" Association="Self.FK__Employee__id_bra__4F7CD00D">
+            <End Role="Branch" EntitySet="Branch" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Employee__id_rol__4E88ABD4" Association="Self.FK__Employee__id_rol__4E88ABD4">
+            <End Role="Role" EntitySet="Role" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Insurance__id_co__6D0D32F4" Association="Self.FK__Insurance__id_co__6D0D32F4">
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+            <End Role="Insurance" EntitySet="Insurance" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeasingCo__id_cl__619B8048" Association="Self.FK__LeasingCo__id_cl__619B8048">
+            <End Role="Client" EntitySet="Client" />
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeasingCo__id_co__6477ECF3" Association="Self.FK__LeasingCo__id_co__6477ECF3">
+            <End Role="ContractType" EntitySet="ContractType" />
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeasingCo__id_em__6383C8BA" Association="Self.FK__LeasingCo__id_em__6383C8BA">
+            <End Role="Employee" EntitySet="Employee" />
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeasingCo__id_ob__628FA481" Association="Self.FK__LeasingCo__id_ob__628FA481">
+            <End Role="LeasingObject" EntitySet="LeasingObject" />
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeasingOb__id_ca__5BE2A6F2" Association="Self.FK__LeasingOb__id_ca__5BE2A6F2">
+            <End Role="VehicleCategory" EntitySet="VehicleCategory" />
+            <End Role="LeasingObject" EntitySet="LeasingObject" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeasingOb__id_su__5AEE82B9" Association="Self.FK__LeasingOb__id_su__5AEE82B9">
+            <End Role="Supplier" EntitySet="Supplier" />
+            <End Role="LeasingObject" EntitySet="LeasingObject" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Maintenan__id_ob__6FE99F9F" Association="Self.FK__Maintenan__id_ob__6FE99F9F">
+            <End Role="LeasingObject" EntitySet="LeasingObject" />
+            <End Role="Maintenance" EntitySet="Maintenance" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PaymentSc__id_co__693CA210" Association="Self.FK__PaymentSc__id_co__693CA210">
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+            <End Role="PaymentSchedule" EntitySet="PaymentSchedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PaymentSc__id_pa__6A30C649" Association="Self.FK__PaymentSc__id_pa__6A30C649">
+            <End Role="PaymentMethod" EntitySet="PaymentMethod" />
+            <End Role="PaymentSchedule" EntitySet="PaymentSchedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK__User__id_employe__17F790F9" Association="Self.FK__User__id_employe__17F790F9">
+            <End Role="Employee" EntitySet="Employee" />
+            <End Role="User" EntitySet="User" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="leasing_companyModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AuditLog">
+          <Key>
+            <PropertyRef Name="id_log" />
+          </Key>
+          <Property Name="id_log" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_employee" Type="Int32" />
+          <Property Name="action" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="table_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="record_id" Type="Int32" />
+          <Property Name="action_date" Type="DateTime" Precision="3" />
+          <Property Name="details" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Employee" Relationship="Self.FK__AuditLog__id_emp__778AC167" FromRole="AuditLog" ToRole="Employee" />
+        </EntityType>
+        <EntityType Name="Branch">
+          <Key>
+            <PropertyRef Name="id_branch" />
+          </Key>
+          <Property Name="id_branch" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="branch_name" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="address" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="city" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Employee" Relationship="Self.FK__Employee__id_bra__4F7CD00D" FromRole="Branch" ToRole="Employee" />
+        </EntityType>
+        <EntityType Name="Client">
+          <Key>
+            <PropertyRef Name="id_client" />
+          </Key>
+          <Property Name="id_client" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_client_type" Type="Int32" />
+          <Property Name="first_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="last_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="middle_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="company_name" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="inn" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="kpp" Type="String" MaxLength="9" FixedLength="false" Unicode="false" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="address" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="registration_date" Type="DateTime" Precision="0" />
+          <Property Name="credit_rating" Type="Int32" />
+          <NavigationProperty Name="ClientType" Relationship="Self.FK__Client__id_clien__5441852A" FromRole="Client" ToRole="ClientType" />
+          <NavigationProperty Name="LeasingContract" Relationship="Self.FK__LeasingCo__id_cl__619B8048" FromRole="Client" ToRole="LeasingContract" />
+        </EntityType>
+        <EntityType Name="ClientType">
+          <Key>
+            <PropertyRef Name="id_client_type" />
+          </Key>
+          <Property Name="id_client_type" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="type_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Client" Relationship="Self.FK__Client__id_clien__5441852A" FromRole="ClientType" ToRole="Client" />
+        </EntityType>
+        <EntityType Name="ContractType">
+          <Key>
+            <PropertyRef Name="id_contract_type" />
+          </Key>
+          <Property Name="id_contract_type" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="type_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="LeasingContract" Relationship="Self.FK__LeasingCo__id_co__6477ECF3" FromRole="ContractType" ToRole="LeasingContract" />
+        </EntityType>
+        <EntityType Name="Document">
+          <Key>
+            <PropertyRef Name="id_document" />
+          </Key>
+          <Property Name="id_document" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_contract" Type="Int32" />
+          <Property Name="document_type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="file_path" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="upload_date" Type="DateTime" Precision="0" />
+          <Property Name="uploaded_by" Type="Int32" />
+          <NavigationProperty Name="LeasingContract" Relationship="Self.FK__Document__id_con__72C60C4A" FromRole="Document" ToRole="LeasingContract" />
+          <NavigationProperty Name="Employee" Relationship="Self.FK__Document__upload__73BA3083" FromRole="Document" ToRole="Employee" />
+        </EntityType>
+        <EntityType Name="Employee">
+          <Key>
+            <PropertyRef Name="id_employee" />
+          </Key>
+          <Property Name="id_employee" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="first_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="last_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="middle_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="id_role" Type="Int32" />
+          <Property Name="id_branch" Type="Int32" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="hire_date" Type="DateTime" Precision="0" />
+          <Property Name="salary" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="AuditLog" Relationship="Self.FK__AuditLog__id_emp__778AC167" FromRole="Employee" ToRole="AuditLog" />
+          <NavigationProperty Name="Branch" Relationship="Self.FK__Employee__id_bra__4F7CD00D" FromRole="Employee" ToRole="Branch" />
+          <NavigationProperty Name="Document" Relationship="Self.FK__Document__upload__73BA3083" FromRole="Employee" ToRole="Document" />
+          <NavigationProperty Name="Role" Relationship="Self.FK__Employee__id_rol__4E88ABD4" FromRole="Employee" ToRole="Role" />
+          <NavigationProperty Name="LeasingContract" Relationship="Self.FK__LeasingCo__id_em__6383C8BA" FromRole="Employee" ToRole="LeasingContract" />
+          <NavigationProperty Name="User" Relationship="Self.FK__User__id_employe__17F790F9" FromRole="Employee" ToRole="User" />
+        </EntityType>
+        <EntityType Name="Insurance">
+          <Key>
+            <PropertyRef Name="id_insurance" />
+          </Key>
+          <Property Name="id_insurance" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_contract" Type="Int32" />
+          <Property Name="insurance_company" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="policy_number" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="start_date" Type="DateTime" Precision="0" />
+          <Property Name="end_date" Type="DateTime" Precision="0" />
+          <Property Name="premium_amount" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="coverage_type" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="LeasingContract" Relationship="Self.FK__Insurance__id_co__6D0D32F4" FromRole="Insurance" ToRole="LeasingContract" />
+        </EntityType>
+        <EntityType Name="LeasingContract">
+          <Key>
+            <PropertyRef Name="id_contract" />
+          </Key>
+          <Property Name="id_contract" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_client" Type="Int32" />
+          <Property Name="id_object" Type="Int32" />
+          <Property Name="id_employee" Type="Int32" />
+          <Property Name="id_contract_type" Type="Int32" />
+          <Property Name="contract_number" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="start_date" Type="DateTime" Precision="0" />
+          <Property Name="end_date" Type="DateTime" Precision="0" />
+          <Property Name="advance_amount" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="total_amount" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="interest_rate" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="created_at" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Client" Relationship="Self.FK__LeasingCo__id_cl__619B8048" FromRole="LeasingContract" ToRole="Client" />
+          <NavigationProperty Name="ContractType" Relationship="Self.FK__LeasingCo__id_co__6477ECF3" FromRole="LeasingContract" ToRole="ContractType" />
+          <NavigationProperty Name="Document" Relationship="Self.FK__Document__id_con__72C60C4A" FromRole="LeasingContract" ToRole="Document" />
+          <NavigationProperty Name="Employee" Relationship="Self.FK__LeasingCo__id_em__6383C8BA" FromRole="LeasingContract" ToRole="Employee" />
+          <NavigationProperty Name="Insurance" Relationship="Self.FK__Insurance__id_co__6D0D32F4" FromRole="LeasingContract" ToRole="Insurance" />
+          <NavigationProperty Name="LeasingObject" Relationship="Self.FK__LeasingCo__id_ob__628FA481" FromRole="LeasingContract" ToRole="LeasingObject" />
+          <NavigationProperty Name="PaymentSchedule" Relationship="Self.FK__PaymentSc__id_co__693CA210" FromRole="LeasingContract" ToRole="PaymentSchedule" />
+        </EntityType>
+        <EntityType Name="LeasingObject">
+          <Key>
+            <PropertyRef Name="id_object" />
+          </Key>
+          <Property Name="id_object" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_supplier" Type="Int32" />
+          <Property Name="id_category" Type="Int32" />
+          <Property Name="object_name" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="brand" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="model" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="year" Type="Int32" />
+          <Property Name="vin" Type="String" MaxLength="17" FixedLength="false" Unicode="false" />
+          <Property Name="license_plate" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="cost" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="purchase_date" Type="DateTime" Precision="0" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="LeasingContract" Relationship="Self.FK__LeasingCo__id_ob__628FA481" FromRole="LeasingObject" ToRole="LeasingContract" />
+          <NavigationProperty Name="VehicleCategory" Relationship="Self.FK__LeasingOb__id_ca__5BE2A6F2" FromRole="LeasingObject" ToRole="VehicleCategory" />
+          <NavigationProperty Name="Supplier" Relationship="Self.FK__LeasingOb__id_su__5AEE82B9" FromRole="LeasingObject" ToRole="Supplier" />
+          <NavigationProperty Name="Maintenance" Relationship="Self.FK__Maintenan__id_ob__6FE99F9F" FromRole="LeasingObject" ToRole="Maintenance" />
+        </EntityType>
+        <EntityType Name="Maintenance">
+          <Key>
+            <PropertyRef Name="id_maintenance" />
+          </Key>
+          <Property Name="id_maintenance" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_object" Type="Int32" />
+          <Property Name="maintenance_date" Type="DateTime" Precision="0" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="cost" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="service_center" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="mileage" Type="Int32" />
+          <NavigationProperty Name="LeasingObject" Relationship="Self.FK__Maintenan__id_ob__6FE99F9F" FromRole="Maintenance" ToRole="LeasingObject" />
+        </EntityType>
+        <EntityType Name="PaymentMethod">
+          <Key>
+            <PropertyRef Name="id_payment_method" />
+          </Key>
+          <Property Name="id_payment_method" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="method_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="PaymentSchedule" Relationship="Self.FK__PaymentSc__id_pa__6A30C649" FromRole="PaymentMethod" ToRole="PaymentSchedule" />
+        </EntityType>
+        <EntityType Name="PaymentSchedule">
+          <Key>
+            <PropertyRef Name="id_payment" />
+          </Key>
+          <Property Name="id_payment" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_contract" Type="Int32" />
+          <Property Name="id_payment_method" Type="Int32" />
+          <Property Name="payment_number" Type="Int32" />
+          <Property Name="due_date" Type="DateTime" Precision="0" />
+          <Property Name="paid_date" Type="DateTime" Precision="0" />
+          <Property Name="amount" Type="Decimal" Precision="12" Scale="2" />
+          <Property Name="penalty" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="status" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="LeasingContract" Relationship="Self.FK__PaymentSc__id_co__693CA210" FromRole="PaymentSchedule" ToRole="LeasingContract" />
+          <NavigationProperty Name="PaymentMethod" Relationship="Self.FK__PaymentSc__id_pa__6A30C649" FromRole="PaymentSchedule" ToRole="PaymentMethod" />
+        </EntityType>
+        <EntityType Name="Role">
+          <Key>
+            <PropertyRef Name="id_role" />
+          </Key>
+          <Property Name="id_role" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="role_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Employee" Relationship="Self.FK__Employee__id_rol__4E88ABD4" FromRole="Role" ToRole="Employee" />
+        </EntityType>
+        <EntityType Name="Supplier">
+          <Key>
+            <PropertyRef Name="id_supplier" />
+          </Key>
+          <Property Name="id_supplier" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="supplier_name" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="contact_person" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="address" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="inn" Type="String" MaxLength="12" FixedLength="false" Unicode="false" />
+          <Property Name="rating" Type="Int32" />
+          <NavigationProperty Name="LeasingObject" Relationship="Self.FK__LeasingOb__id_su__5AEE82B9" FromRole="Supplier" ToRole="LeasingObject" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="id_user" />
+          </Key>
+          <Property Name="id_user" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="id_employee" Type="Int32" Nullable="false" />
+          <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="password_hash" Type="String" MaxLength="128" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="role" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="created_at" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Employee" Relationship="Self.FK__User__id_employe__17F790F9" FromRole="User" ToRole="Employee" />
+        </EntityType>
+        <EntityType Name="VehicleCategory">
+          <Key>
+            <PropertyRef Name="id_category" />
+          </Key>
+          <Property Name="id_category" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="category_name" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="LeasingObject" Relationship="Self.FK__LeasingOb__id_ca__5BE2A6F2" FromRole="VehicleCategory" ToRole="LeasingObject" />
+        </EntityType>
+        <Association Name="FK__AuditLog__id_emp__778AC167">
+          <End Role="Employee" Type="Self.Employee" Multiplicity="0..1" />
+          <End Role="AuditLog" Type="Self.AuditLog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="id_employee" />
+            </Principal>
+            <Dependent Role="AuditLog">
+              <PropertyRef Name="id_employee" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Employee__id_bra__4F7CD00D">
+          <End Role="Branch" Type="Self.Branch" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Branch">
+              <PropertyRef Name="id_branch" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="id_branch" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Client__id_clien__5441852A">
+          <End Role="ClientType" Type="Self.ClientType" Multiplicity="0..1" />
+          <End Role="Client" Type="Self.Client" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ClientType">
+              <PropertyRef Name="id_client_type" />
+            </Principal>
+            <Dependent Role="Client">
+              <PropertyRef Name="id_client_type" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeasingCo__id_cl__619B8048">
+          <End Role="Client" Type="Self.Client" Multiplicity="0..1" />
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Client">
+              <PropertyRef Name="id_client" />
+            </Principal>
+            <Dependent Role="LeasingContract">
+              <PropertyRef Name="id_client" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeasingCo__id_co__6477ECF3">
+          <End Role="ContractType" Type="Self.ContractType" Multiplicity="0..1" />
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ContractType">
+              <PropertyRef Name="id_contract_type" />
+            </Principal>
+            <Dependent Role="LeasingContract">
+              <PropertyRef Name="id_contract_type" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Document__id_con__72C60C4A">
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="0..1" />
+          <End Role="Document" Type="Self.Document" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LeasingContract">
+              <PropertyRef Name="id_contract" />
+            </Principal>
+            <Dependent Role="Document">
+              <PropertyRef Name="id_contract" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Document__upload__73BA3083">
+          <End Role="Employee" Type="Self.Employee" Multiplicity="0..1" />
+          <End Role="Document" Type="Self.Document" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="id_employee" />
+            </Principal>
+            <Dependent Role="Document">
+              <PropertyRef Name="uploaded_by" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Employee__id_rol__4E88ABD4">
+          <End Role="Role" Type="Self.Role" Multiplicity="0..1" />
+          <End Role="Employee" Type="Self.Employee" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Role">
+              <PropertyRef Name="id_role" />
+            </Principal>
+            <Dependent Role="Employee">
+              <PropertyRef Name="id_role" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeasingCo__id_em__6383C8BA">
+          <End Role="Employee" Type="Self.Employee" Multiplicity="0..1" />
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="id_employee" />
+            </Principal>
+            <Dependent Role="LeasingContract">
+              <PropertyRef Name="id_employee" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__User__id_employe__17F790F9">
+          <End Role="Employee" Type="Self.Employee" Multiplicity="1" />
+          <End Role="User" Type="Self.User" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Employee">
+              <PropertyRef Name="id_employee" />
+            </Principal>
+            <Dependent Role="User">
+              <PropertyRef Name="id_employee" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Insurance__id_co__6D0D32F4">
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="0..1" />
+          <End Role="Insurance" Type="Self.Insurance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LeasingContract">
+              <PropertyRef Name="id_contract" />
+            </Principal>
+            <Dependent Role="Insurance">
+              <PropertyRef Name="id_contract" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeasingCo__id_ob__628FA481">
+          <End Role="LeasingObject" Type="Self.LeasingObject" Multiplicity="0..1" />
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LeasingObject">
+              <PropertyRef Name="id_object" />
+            </Principal>
+            <Dependent Role="LeasingContract">
+              <PropertyRef Name="id_object" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PaymentSc__id_co__693CA210">
+          <End Role="LeasingContract" Type="Self.LeasingContract" Multiplicity="0..1" />
+          <End Role="PaymentSchedule" Type="Self.PaymentSchedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LeasingContract">
+              <PropertyRef Name="id_contract" />
+            </Principal>
+            <Dependent Role="PaymentSchedule">
+              <PropertyRef Name="id_contract" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeasingOb__id_ca__5BE2A6F2">
+          <End Role="VehicleCategory" Type="Self.VehicleCategory" Multiplicity="0..1" />
+          <End Role="LeasingObject" Type="Self.LeasingObject" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VehicleCategory">
+              <PropertyRef Name="id_category" />
+            </Principal>
+            <Dependent Role="LeasingObject">
+              <PropertyRef Name="id_category" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeasingOb__id_su__5AEE82B9">
+          <End Role="Supplier" Type="Self.Supplier" Multiplicity="0..1" />
+          <End Role="LeasingObject" Type="Self.LeasingObject" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Supplier">
+              <PropertyRef Name="id_supplier" />
+            </Principal>
+            <Dependent Role="LeasingObject">
+              <PropertyRef Name="id_supplier" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Maintenan__id_ob__6FE99F9F">
+          <End Role="LeasingObject" Type="Self.LeasingObject" Multiplicity="0..1" />
+          <End Role="Maintenance" Type="Self.Maintenance" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="LeasingObject">
+              <PropertyRef Name="id_object" />
+            </Principal>
+            <Dependent Role="Maintenance">
+              <PropertyRef Name="id_object" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__PaymentSc__id_pa__6A30C649">
+          <End Role="PaymentMethod" Type="Self.PaymentMethod" Multiplicity="0..1" />
+          <End Role="PaymentSchedule" Type="Self.PaymentSchedule" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PaymentMethod">
+              <PropertyRef Name="id_payment_method" />
+            </Principal>
+            <Dependent Role="PaymentSchedule">
+              <PropertyRef Name="id_payment_method" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="leasing_companyEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AuditLog" EntityType="Self.AuditLog" />
+          <EntitySet Name="Branch" EntityType="Self.Branch" />
+          <EntitySet Name="Client" EntityType="Self.Client" />
+          <EntitySet Name="ClientType" EntityType="Self.ClientType" />
+          <EntitySet Name="ContractType" EntityType="Self.ContractType" />
+          <EntitySet Name="Document" EntityType="Self.Document" />
+          <EntitySet Name="Employee" EntityType="Self.Employee" />
+          <EntitySet Name="Insurance" EntityType="Self.Insurance" />
+          <EntitySet Name="LeasingContract" EntityType="Self.LeasingContract" />
+          <EntitySet Name="LeasingObject" EntityType="Self.LeasingObject" />
+          <EntitySet Name="Maintenance" EntityType="Self.Maintenance" />
+          <EntitySet Name="PaymentMethod" EntityType="Self.PaymentMethod" />
+          <EntitySet Name="PaymentSchedule" EntityType="Self.PaymentSchedule" />
+          <EntitySet Name="Role" EntityType="Self.Role" />
+          <EntitySet Name="Supplier" EntityType="Self.Supplier" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="User" EntityType="Self.User" />
+          <EntitySet Name="VehicleCategory" EntityType="Self.VehicleCategory" />
+          <AssociationSet Name="FK__AuditLog__id_emp__778AC167" Association="Self.FK__AuditLog__id_emp__778AC167">
+            <End Role="Employee" EntitySet="Employee" />
+            <End Role="AuditLog" EntitySet="AuditLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Employee__id_bra__4F7CD00D" Association="Self.FK__Employee__id_bra__4F7CD00D">
+            <End Role="Branch" EntitySet="Branch" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Client__id_clien__5441852A" Association="Self.FK__Client__id_clien__5441852A">
+            <End Role="ClientType" EntitySet="ClientType" />
+            <End Role="Client" EntitySet="Client" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeasingCo__id_cl__619B8048" Association="Self.FK__LeasingCo__id_cl__619B8048">
+            <End Role="Client" EntitySet="Client" />
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeasingCo__id_co__6477ECF3" Association="Self.FK__LeasingCo__id_co__6477ECF3">
+            <End Role="ContractType" EntitySet="ContractType" />
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Document__id_con__72C60C4A" Association="Self.FK__Document__id_con__72C60C4A">
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+            <End Role="Document" EntitySet="Document" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Document__upload__73BA3083" Association="Self.FK__Document__upload__73BA3083">
+            <End Role="Employee" EntitySet="Employee" />
+            <End Role="Document" EntitySet="Document" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Employee__id_rol__4E88ABD4" Association="Self.FK__Employee__id_rol__4E88ABD4">
+            <End Role="Role" EntitySet="Role" />
+            <End Role="Employee" EntitySet="Employee" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeasingCo__id_em__6383C8BA" Association="Self.FK__LeasingCo__id_em__6383C8BA">
+            <End Role="Employee" EntitySet="Employee" />
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK__User__id_employe__17F790F9" Association="Self.FK__User__id_employe__17F790F9">
+            <End Role="Employee" EntitySet="Employee" />
+            <End Role="User" EntitySet="User" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Insurance__id_co__6D0D32F4" Association="Self.FK__Insurance__id_co__6D0D32F4">
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+            <End Role="Insurance" EntitySet="Insurance" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeasingCo__id_ob__628FA481" Association="Self.FK__LeasingCo__id_ob__628FA481">
+            <End Role="LeasingObject" EntitySet="LeasingObject" />
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PaymentSc__id_co__693CA210" Association="Self.FK__PaymentSc__id_co__693CA210">
+            <End Role="LeasingContract" EntitySet="LeasingContract" />
+            <End Role="PaymentSchedule" EntitySet="PaymentSchedule" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeasingOb__id_ca__5BE2A6F2" Association="Self.FK__LeasingOb__id_ca__5BE2A6F2">
+            <End Role="VehicleCategory" EntitySet="VehicleCategory" />
+            <End Role="LeasingObject" EntitySet="LeasingObject" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeasingOb__id_su__5AEE82B9" Association="Self.FK__LeasingOb__id_su__5AEE82B9">
+            <End Role="Supplier" EntitySet="Supplier" />
+            <End Role="LeasingObject" EntitySet="LeasingObject" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Maintenan__id_ob__6FE99F9F" Association="Self.FK__Maintenan__id_ob__6FE99F9F">
+            <End Role="LeasingObject" EntitySet="LeasingObject" />
+            <End Role="Maintenance" EntitySet="Maintenance" />
+          </AssociationSet>
+          <AssociationSet Name="FK__PaymentSc__id_pa__6A30C649" Association="Self.FK__PaymentSc__id_pa__6A30C649">
+            <End Role="PaymentMethod" EntitySet="PaymentMethod" />
+            <End Role="PaymentSchedule" EntitySet="PaymentSchedule" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище leasing_companyModelContainer" CdmEntityContainer="leasing_companyEntities">
+          <EntitySetMapping Name="AuditLog">
+            <EntityTypeMapping TypeName="leasing_companyModel.AuditLog">
+              <MappingFragment StoreEntitySet="AuditLog">
+                <ScalarProperty Name="id_log" ColumnName="id_log" />
+                <ScalarProperty Name="id_employee" ColumnName="id_employee" />
+                <ScalarProperty Name="action" ColumnName="action" />
+                <ScalarProperty Name="table_name" ColumnName="table_name" />
+                <ScalarProperty Name="record_id" ColumnName="record_id" />
+                <ScalarProperty Name="action_date" ColumnName="action_date" />
+                <ScalarProperty Name="details" ColumnName="details" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Branch">
+            <EntityTypeMapping TypeName="leasing_companyModel.Branch">
+              <MappingFragment StoreEntitySet="Branch">
+                <ScalarProperty Name="id_branch" ColumnName="id_branch" />
+                <ScalarProperty Name="branch_name" ColumnName="branch_name" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="city" ColumnName="city" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Client">
+            <EntityTypeMapping TypeName="leasing_companyModel.Client">
+              <MappingFragment StoreEntitySet="Client">
+                <ScalarProperty Name="id_client" ColumnName="id_client" />
+                <ScalarProperty Name="id_client_type" ColumnName="id_client_type" />
+                <ScalarProperty Name="first_name" ColumnName="first_name" />
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="middle_name" ColumnName="middle_name" />
+                <ScalarProperty Name="company_name" ColumnName="company_name" />
+                <ScalarProperty Name="inn" ColumnName="inn" />
+                <ScalarProperty Name="kpp" ColumnName="kpp" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="registration_date" ColumnName="registration_date" />
+                <ScalarProperty Name="credit_rating" ColumnName="credit_rating" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ClientType">
+            <EntityTypeMapping TypeName="leasing_companyModel.ClientType">
+              <MappingFragment StoreEntitySet="ClientType">
+                <ScalarProperty Name="id_client_type" ColumnName="id_client_type" />
+                <ScalarProperty Name="type_name" ColumnName="type_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ContractType">
+            <EntityTypeMapping TypeName="leasing_companyModel.ContractType">
+              <MappingFragment StoreEntitySet="ContractType">
+                <ScalarProperty Name="id_contract_type" ColumnName="id_contract_type" />
+                <ScalarProperty Name="type_name" ColumnName="type_name" />
+                <ScalarProperty Name="description" ColumnName="description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Document">
+            <EntityTypeMapping TypeName="leasing_companyModel.Document">
+              <MappingFragment StoreEntitySet="Document">
+                <ScalarProperty Name="id_document" ColumnName="id_document" />
+                <ScalarProperty Name="id_contract" ColumnName="id_contract" />
+                <ScalarProperty Name="document_type" ColumnName="document_type" />
+                <ScalarProperty Name="file_path" ColumnName="file_path" />
+                <ScalarProperty Name="upload_date" ColumnName="upload_date" />
+                <ScalarProperty Name="uploaded_by" ColumnName="uploaded_by" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Employee">
+            <EntityTypeMapping TypeName="leasing_companyModel.Employee">
+              <MappingFragment StoreEntitySet="Employee">
+                <ScalarProperty Name="id_employee" ColumnName="id_employee" />
+                <ScalarProperty Name="first_name" ColumnName="first_name" />
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="middle_name" ColumnName="middle_name" />
+                <ScalarProperty Name="id_role" ColumnName="id_role" />
+                <ScalarProperty Name="id_branch" ColumnName="id_branch" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="hire_date" ColumnName="hire_date" />
+                <ScalarProperty Name="salary" ColumnName="salary" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Insurance">
+            <EntityTypeMapping TypeName="leasing_companyModel.Insurance">
+              <MappingFragment StoreEntitySet="Insurance">
+                <ScalarProperty Name="id_insurance" ColumnName="id_insurance" />
+                <ScalarProperty Name="id_contract" ColumnName="id_contract" />
+                <ScalarProperty Name="insurance_company" ColumnName="insurance_company" />
+                <ScalarProperty Name="policy_number" ColumnName="policy_number" />
+                <ScalarProperty Name="start_date" ColumnName="start_date" />
+                <ScalarProperty Name="end_date" ColumnName="end_date" />
+                <ScalarProperty Name="premium_amount" ColumnName="premium_amount" />
+                <ScalarProperty Name="coverage_type" ColumnName="coverage_type" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LeasingContract">
+            <EntityTypeMapping TypeName="leasing_companyModel.LeasingContract">
+              <MappingFragment StoreEntitySet="LeasingContract">
+                <ScalarProperty Name="id_contract" ColumnName="id_contract" />
+                <ScalarProperty Name="id_client" ColumnName="id_client" />
+                <ScalarProperty Name="id_object" ColumnName="id_object" />
+                <ScalarProperty Name="id_employee" ColumnName="id_employee" />
+                <ScalarProperty Name="id_contract_type" ColumnName="id_contract_type" />
+                <ScalarProperty Name="contract_number" ColumnName="contract_number" />
+                <ScalarProperty Name="start_date" ColumnName="start_date" />
+                <ScalarProperty Name="end_date" ColumnName="end_date" />
+                <ScalarProperty Name="advance_amount" ColumnName="advance_amount" />
+                <ScalarProperty Name="total_amount" ColumnName="total_amount" />
+                <ScalarProperty Name="interest_rate" ColumnName="interest_rate" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LeasingObject">
+            <EntityTypeMapping TypeName="leasing_companyModel.LeasingObject">
+              <MappingFragment StoreEntitySet="LeasingObject">
+                <ScalarProperty Name="id_object" ColumnName="id_object" />
+                <ScalarProperty Name="id_supplier" ColumnName="id_supplier" />
+                <ScalarProperty Name="id_category" ColumnName="id_category" />
+                <ScalarProperty Name="object_name" ColumnName="object_name" />
+                <ScalarProperty Name="brand" ColumnName="brand" />
+                <ScalarProperty Name="model" ColumnName="model" />
+                <ScalarProperty Name="year" ColumnName="year" />
+                <ScalarProperty Name="vin" ColumnName="vin" />
+                <ScalarProperty Name="license_plate" ColumnName="license_plate" />
+                <ScalarProperty Name="cost" ColumnName="cost" />
+                <ScalarProperty Name="purchase_date" ColumnName="purchase_date" />
+                <ScalarProperty Name="status" ColumnName="status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Maintenance">
+            <EntityTypeMapping TypeName="leasing_companyModel.Maintenance">
+              <MappingFragment StoreEntitySet="Maintenance">
+                <ScalarProperty Name="id_maintenance" ColumnName="id_maintenance" />
+                <ScalarProperty Name="id_object" ColumnName="id_object" />
+                <ScalarProperty Name="maintenance_date" ColumnName="maintenance_date" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="cost" ColumnName="cost" />
+                <ScalarProperty Name="service_center" ColumnName="service_center" />
+                <ScalarProperty Name="mileage" ColumnName="mileage" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PaymentMethod">
+            <EntityTypeMapping TypeName="leasing_companyModel.PaymentMethod">
+              <MappingFragment StoreEntitySet="PaymentMethod">
+                <ScalarProperty Name="id_payment_method" ColumnName="id_payment_method" />
+                <ScalarProperty Name="method_name" ColumnName="method_name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PaymentSchedule">
+            <EntityTypeMapping TypeName="leasing_companyModel.PaymentSchedule">
+              <MappingFragment StoreEntitySet="PaymentSchedule">
+                <ScalarProperty Name="id_payment" ColumnName="id_payment" />
+                <ScalarProperty Name="id_contract" ColumnName="id_contract" />
+                <ScalarProperty Name="id_payment_method" ColumnName="id_payment_method" />
+                <ScalarProperty Name="payment_number" ColumnName="payment_number" />
+                <ScalarProperty Name="due_date" ColumnName="due_date" />
+                <ScalarProperty Name="paid_date" ColumnName="paid_date" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="penalty" ColumnName="penalty" />
+                <ScalarProperty Name="status" ColumnName="status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Role">
+            <EntityTypeMapping TypeName="leasing_companyModel.Role">
+              <MappingFragment StoreEntitySet="Role">
+                <ScalarProperty Name="id_role" ColumnName="id_role" />
+                <ScalarProperty Name="role_name" ColumnName="role_name" />
+                <ScalarProperty Name="description" ColumnName="description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Supplier">
+            <EntityTypeMapping TypeName="leasing_companyModel.Supplier">
+              <MappingFragment StoreEntitySet="Supplier">
+                <ScalarProperty Name="id_supplier" ColumnName="id_supplier" />
+                <ScalarProperty Name="supplier_name" ColumnName="supplier_name" />
+                <ScalarProperty Name="contact_person" ColumnName="contact_person" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="inn" ColumnName="inn" />
+                <ScalarProperty Name="rating" ColumnName="rating" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="leasing_companyModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="User">
+            <EntityTypeMapping TypeName="leasing_companyModel.User">
+              <MappingFragment StoreEntitySet="User">
+                <ScalarProperty Name="id_user" ColumnName="id_user" />
+                <ScalarProperty Name="id_employee" ColumnName="id_employee" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password_hash" ColumnName="password_hash" />
+                <ScalarProperty Name="role" ColumnName="role" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VehicleCategory">
+            <EntityTypeMapping TypeName="leasing_companyModel.VehicleCategory">
+              <MappingFragment StoreEntitySet="VehicleCategory">
+                <ScalarProperty Name="id_category" ColumnName="id_category" />
+                <ScalarProperty Name="category_name" ColumnName="category_name" />
+                <ScalarProperty Name="description" ColumnName="description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
